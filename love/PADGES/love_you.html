@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family:monospace;
+}
+
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+/* نص الحب */
+#text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:#ff66cc;
+  font-size:28px;
+  font-family:"cursive";
+  font-weight:bold;
+}
+
+/* نخفي مشغل الصوت الافتراضي */
+audio {
+  display: none;
+}
+
+/* أيقونة الميكروفون */
+#micBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  font-size: 50px;
+  color: #f00;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s, color 0.2s;
+}
+
+#micBtn.playing {
+  color: green;
+  transform: scale(1.2);
+}
+
+/* ======== Media Queries ======== */
+
+/* شاشات متوسطة */
+@media (max-width: 1024px) {
+  #text {
+    font-size: 22px;
+  }
+  #micBtn {
+    font-size: 45px;
+    bottom: 25px;
+    right: 25px;
+  }
+}
+
+/* شاشات صغيرة - موبايل */
+@media (max-width: 600px) {
+  #text {
+    font-size: 18px;
+  }
+  #micBtn {
+    font-size: 40px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+<div id="text">love you 3m🌍ryyy!❤️</div>
+
+<!-- مشغل الموسيقى المخفي -->
+<audio id="bgMusic" loop>
+  <source src="../MUSIC/love_song.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<!-- أيقونة الميكروفون -->
+<span id="micBtn">🎤</span>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// ضبط حجم الكانفس تلقائياً
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+let t = 0;
+
+// دالة لتحديد مقياس الرسم حسب حجم الشاشة
+function getScale(){
+  if(window.innerWidth <= 600){
+    return 10; // موبايل - أصغر
+  } else if(window.innerWidth <= 1024){
+    return 12; // شاشة متوسطة
+  } else {
+    return 15; // شاشة كبيرة
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#ff66cc";
+  ctx.font="14px monospace";
+
+  const scale = getScale();
+
+  for(let a=0; a<6.28; a+=0.08){
+    let x = 16*Math.pow(Math.sin(a),3);
+    let y = 13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
+
+    x = x*scale + canvas.width/2;
+    y = -y*scale + canvas.height/2;
+
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(t);
+    ctx.fillText("love u",0,0);
+    ctx.restore();
+  }
+
+  t += 0.02;
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// الموسيقى
+const music = document.getElementById("bgMusic");
+const micBtn = document.getElementById("micBtn");
+
+// الضغط على الميكروفون لتشغيل/إيقاف الصوت
+micBtn.addEventListener("click", () => {
+  if(music.paused){
+    music.play();
+    micBtn.classList.add("playing");
+  } else {
+    music.pause();
+    micBtn.classList.remove("playing");
+  }
+});
+</script>
+
+</body>
+</html>
